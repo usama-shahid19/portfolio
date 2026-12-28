@@ -294,7 +294,23 @@ header.band{padding-block:18px 28px}
 
 <style>
 footer{background:var(--deep);color:#eef1f4}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+footer .ct{margin-top:24px}
+.cf{background:#161d24;border:1px solid #2c3743;border-radius:18px;padding:clamp(18px,2vw,28px);display:grid;gap:14px}
+.cf h3{font-size:22px;color:#fff}
+.cf .sub{margin:0;color:#a7b1bc;font-size:15px}
+.cf .r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.cf .r2{grid-template-columns:minmax(0,1fr)}}
+.cf label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#dfe5ea}
+.cf label small{font-weight:500;color:#8fa0b2}
+.cf input,.cf textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:#0f1418;border:1px solid #2c3743;border-radius:10px;padding:11px 14px;min-height:46px}
+.cf textarea{resize:vertical;min-height:130px}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:#ffd84a;box-shadow:0 0 0 3px rgba(255,216,74,.25)}
+.cf button{justify-self:start;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:#ffd84a;color:#101418;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.cf button:hover{background:#ffe27a}
+.cf button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cf .note{margin:0;font-size:14px;color:#a7b1bc;min-height:1em}
+.cf .note.ok{color:#9be3b5}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 footer h2{color:#fff}
 footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
@@ -302,16 +318,35 @@ footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
 .ct a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid #2c3743;border-radius:12px;text-decoration:none;font-weight:700;min-height:48px;align-items:center}
 .ct a span{color:#a7b1bc;font-weight:500}
 .ct a:hover{border-color:var(--y)}
+.ct .lkf{display:inline-flex;align-items:center;gap:6px;background:#0a66c2;color:#fff!important;font-weight:700!important;font-size:14px;border-radius:999px;padding:6px 16px}
+.ct a:hover .lkf{background:#004182}
+.ct .lkf .ext{width:14px;height:14px;stroke:#fff}
 .fine{margin-top:40px;padding-top:18px;border-top:1px solid #2c3743;font-size:13px;color:#8fa0b2;max-width:1560px;margin-inline:auto}
 </style>
 <footer class="band" id="contact">
  <div class="wrap">
-  <div><h2>Shipping an AI feature? Let's make it trustworthy.</h2><p>Open to senior QA and AI quality engineering roles, onsite or remote, willing to relocate if required, and to helping teams test conversational and agentic AI before launch.</p></div>
+  <div><h2>Shipping an AI feature? Let's make it trustworthy.</h2><p>Open to senior QA and AI quality engineering roles, onsite or remote, willing to relocate if required, and to helping teams test conversational and agentic AI before launch.</p>
   <div class="ct">
    <a href="mailto:uxama.shahid@gmail.com">Email <span>uxama.shahid@gmail.com</span></a>
-   <a href="https://www.linkedin.com/in/usama-shahid19">LinkedIn <span>linkedin.com/in/usama-shahid19</span></a>
+   <a href="https://www.linkedin.com/in/usama-shahid19" target="_blank" rel="noopener">LinkedIn <span class="lkf">View on LinkedIn <svg class="ext" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
    <a href="tel:+923411222121">Phone <span>+92 341 1222121</span></a>
-  </div>
+  </div></div>
+  <form class="cf" id="cf" action="https://formsubmit.co/uxama.shahid@gmail.com" method="POST">
+   <h3>Send me a message</h3>
+   <p class="sub">I'll reply to the email address you enter.</p>
+   <input type="hidden" name="_subject" value="New message from your portfolio">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_next" id="cf-next" value="https://usama-shahid19.github.io/portfolio/case-studies.html?sent=1#contact">
+   <input type="text" name="_honey" id="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+   <div class="r2">
+    <label for="cf-name">Name<input id="cf-name" name="name" required autocomplete="name"></label>
+    <label for="cf-email">Email<input id="cf-email" type="email" name="email" required autocomplete="email"></label>
+   </div>
+   <label for="cf-company"><span>Company <small>(optional)</small></span><input id="cf-company" name="company" autocomplete="organization"></label>
+   <label for="cf-msg">Message<textarea id="cf-msg" name="message" rows="5" required></textarea></label>
+   <button type="submit" id="cf-send">Send message</button>
+   <p class="note" id="cf-note" role="status"></p>
+  </form>
  </div>
  <p class="fine">© <span id="yr">2026</span> Usama Shahid</p>
 </footer>
@@ -381,7 +416,18 @@ const sk=[['AI quality assurance',['LLM evals','Prompt & adversarial testing','H
 $id('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 $id('yr').textContent=new Date().getFullYear();
 $id('edu').innerHTML=[['MS Computer Science','University of Central Punjab · 2019 – 2021'],['BS Computer Science','NFC Institute of Engineering and Technology · 2013 – 2017']].map(([b,s])=>`<div class="cr"><i>${ic.edu}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('');
+
+{const f=$id('cf'),note=$id('cf-note');
+if(f.addEventListener){
+ const live=/github\.io$/.test(location.hostname);
+ if(live){
+  $id('cf-next').value=location.origin+location.pathname+'?sent=1#contact';
+  if(/[?&]sent=1/.test(location.search)){note.textContent='Thanks, your message was sent. I\'ll get back to you soon.';note.className='note ok';try{history.replaceState(null,'',location.pathname+'#contact')}catch(e){}}
+  f.addEventListener('submit',()=>{$id('cf-send').textContent='Sending…'});
+ }else f.addEventListener('submit',e=>{e.preventDefault();note.textContent='This preview can\'t send messages. The form works on the live site, or email uxama.shahid@gmail.com directly.'});
+}}
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
