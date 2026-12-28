@@ -198,19 +198,33 @@ header.band{padding-block:18px 28px}
 </div></section>
 
 <style>
-.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:1400px) and (min-width:1101px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:960px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.pg{grid-template-columns:minmax(0,1fr)}}
-.pc{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg)}
-.pc h3{font-size:20px;display:flex;align-items:center;gap:12px}
-.pc h3 i{width:36px;height:36px;border-radius:10px;background:var(--y);display:grid;place-items:center;flex:none}
-.pc h3 svg{width:20px;height:20px}
-.pc p{color:var(--soft);margin-top:10px;font-size:15px}
+.ph2{text-align:center}
+.ph2 .lede{margin:10px auto 0}
+.on{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--soft)}
+.on a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.on a:hover{border-color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:1399px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pc{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:12px}
+.pc header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pc h3{font-size:20px;flex:1 1 auto}
+.pc header i{width:38px;height:38px;border-radius:10px;background:var(--y);display:grid;place-items:center;flex:none}
+.pc header svg{width:20px;height:20px}
+.pc .ok{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#0f5132;background:#d7f5e3;border-radius:999px;padding:3px 9px}
+.pc .ok::before{content:"";width:6px;height:6px;border-radius:50%;background:#1f9d55}
+.pc h4{font-size:13px;color:var(--slate);margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pc ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.pc li{margin:5px 0}
+.pc li b{color:var(--ink)}
+.pc .uf{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:var(--soft);align-items:center}
+.pc .uf span{background:var(--panel);border-radius:6px;padding:3px 8px;color:var(--ink)}
 </style>
-<section class="band" id="practice"><div class="wrap split">
- <div><h2>Four layers of AI quality</h2>
- <p class="lede">An AI assistant that can take real actions needs more than ordinary test cases: it answers differently every time and acts on real money. Every AI feature I test gets all four.</p></div>
+<section class="band" id="practice"><div class="wrap">
+ <div class="ph2">
+  <div><h2>Not just testing AI. Building the checks that keep it right.</h2>
+  <p class="lede">I design, build and test all four layers on production AI products, including assistants that take real actions for users.</p></div>
+ </div>
  <div class="pg" id="pillars"></div>
 </div></section>
 
@@ -415,8 +429,13 @@ const ic={
  edu:'<svg viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2.2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>'
 };
 const names={evals:'Evals',guard:'Guardrails',hooks:'Hooks',hitl:'Human-in-the-loop'};
-const pillars=[['evals','Measure whether the AI understood the request, called the right tool and gave a grounded answer.'],['guard','Keep the assistant inside safe limits when it reads or changes real bookings.'],['hooks','Make quality an automatic gate in delivery and production, not a final manual pass.'],['hitl','Hand over to people when the AI can\'t or shouldn\'t finish alone, and learn from it.']];
-document.getElementById('pillars').innerHTML=pillars.map(([k,d])=>`<article class="pc"><h3><i>${ic[k]}</i>${names[k]}</h3><p>${d}</p></article>`).join('');
+const pillars=[
+ ['evals',[['Built','per-intent conversation test sets for every type of user request'],['Wrote','grounding checks that compare AI answers with the source system data'],['Validated','tool calls, structured outputs and input thresholds']]],
+ ['guard',[['Enforced','user and client data isolation'],['Required','confirmation before any action that changes data'],['Tested','prompt-injection, jailbreak and PII-masking defences']]],
+ ['hooks',[['Implemented','pre-tool-call permission gates, such as impersonation checks for admins'],['Set up','prompt and model gates that re-run the full eval set before release'],['Added','production monitoring with alerts on failed tool calls and escalations']]],
+ ['hitl',[['Set up','escalation to human agents with the full conversation context'],['Added','user review and approval steps before high-impact actions'],['Turned','escalated cases into new eval cases']]]
+];
+document.getElementById('pillars').innerHTML=pillars.map(([k,l])=>`<article class="pc"><header><i>${ic[k]}</i><h3>${names[k]}</h3></header><h4>What I did<span class="ok">Implemented</span></h4><ul>${l.map(([v,t])=>`<li><b>${v}</b> ${t}</li>`).join('')}</ul></article>`).join('');
 
 const cases=[
  {tag:'KAYAK for Business · Trips & Servicing team',t:'AI servicing chat that reads and changes live bookings',
