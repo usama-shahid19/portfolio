@@ -30,6 +30,30 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
+/* premium scroll */
+.sp{position:fixed;top:0;left:0;right:0;height:3px;background:#ffd84a;transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+nav{transition:box-shadow .3s ease,background-color .3s ease}
+nav .wrap{transition:padding .3s ease}
+nav.sc{box-shadow:0 8px 28px -12px rgba(16,20,24,.25)}
+nav.sc .wrap{padding-top:8px;padding-bottom:8px}
+nav .links a:not(.cta){position:relative}
+nav .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:#ffd84a;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s ease}
+nav .links a.on{color:var(--ink)}
+nav .links a.on::after,nav .links a:not(.cta):hover::after{transform:scaleX(1)}
+.top-btn{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:#101418;color:#ffd84a;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.top-btn.show{opacity:1;transform:none;pointer-events:auto}
+.top-btn:hover{background:#000}
+.top-btn:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.top-btn svg{width:20px;height:20px}
+.pc,.tc,.ctl article,.ac,.cb,.box,.capr,.chal div,.did div,.crd a{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pc:hover,.ctl article:hover,.ac:hover,.cb:hover,.chal div:hover,.did div:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px rgba(16,20,24,.35)}
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .pc,.tc,.case .top,.ctl article,.ac,.cb,.job,.fg>div,.xc,.chal div,.did div,.sk>div,.cr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes rise{from{transform:translateY(28px)}to{transform:none}}
+ }
+}
+
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
 h2{font-size:clamp(28px,4vw,42px)}
@@ -45,6 +69,8 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<div class="sp" id="sp" aria-hidden="true"></div>
+<button class="top-btn" id="top-btn" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -628,6 +654,20 @@ if(f.addEventListener){
   }finally{clearTimeout(timer)}
  });
 }}
+
+{const sp=$id('sp'),nav=document.querySelector('nav'),tb=$id('top-btn');let tick=false;
+const links=[...document.querySelectorAll('nav .links a[href^="#"]:not(.cta)')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);
+const upd=()=>{tick=false;const h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=h.scrollTop||document.body.scrollTop;
+ if(sp.style)sp.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+ if(nav)nav.classList.toggle('sc',y>8);
+ if(tb.classList)tb.classList.toggle('show',y>700);
+ let cur=null,ct=-1e9;const lim=innerHeight*0.4;for(const[a,el] of links){const t=el.getBoundingClientRect().top;if(t<=lim&&t>ct+120){cur=a;ct=t}}
+ const ft=document.getElementById('contact');if(ft&&ft.getBoundingClientRect().top<=lim)cur=null;
+ for(const[a] of links)a.classList.toggle('on',a===cur)};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+if(tb.addEventListener)tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
