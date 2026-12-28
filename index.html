@@ -40,7 +40,7 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:720px){nav .links a:not(.cta){display:none}}
 .cta{background:var(--ink);color:var(--bg)!important;padding:8px 16px!important;border-radius:999px}
 </style>
-<nav><div class="wrap"><b>Usama Shahid</b><div class="links"><a href="#work">AI case studies</a><a href="#automation">Automation</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="cta" href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Usama Shahid</b><div class="links"><a href="case-studies.html">AI case studies</a><a href="#automation">Automation</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="cta" href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch}
@@ -116,7 +116,7 @@ header.band{padding-block:18px 28px}
   <h1>I make AI products reliable, from evals to end-to-end automation.</h1>
   <p class="lede">Eight years in QA, from leading test automation teams to making enterprise AI products trustworthy. I build the evals, guardrails, hooks and human-in-the-loop checks that let AI ship with confidence.</p>
   <div class="chips"><span>LLM evals</span><span>Tool-use validation</span><span>Grounding &amp; hallucination checks</span><span>Guardrails</span><span>WebdriverIO + TypeScript</span></div>
-  <div class="btns"><a class="btn p" href="#work">See case studies</a><a class="btn" href="#contact">Get in touch</a></div>
+  <div class="btns"><a class="btn p" href="case-studies.html">See case studies</a><a class="btn" href="#contact">Get in touch</a></div>
  </div>
  <figure class="art">
   <svg viewBox="12 34 548 342" role="img" aria-label="Diagram of an AI travel assistant response passing through four quality gates: evals, guardrails, hooks and human review, before reaching travellers">
@@ -232,14 +232,24 @@ header.band{padding-block:18px 28px}
 #work{background:var(--panel);border-top:1px solid var(--line)}
 .case{border-top:1px solid var(--line);padding-block:32px}
 .case:first-child{border-top:0;padding-top:20px}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+.case{scroll-margin-top:72px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch}
+.lt{display:flex;flex-direction:column}
+.capr{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.capr b{display:block;font-size:13px;color:var(--slate);margin-bottom:8px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
 .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--slate);margin-bottom:8px}
-.case h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
-.case dl{margin:18px 0 0;display:grid;gap:14px}
-.case dt{font-weight:800}
-.case dd{margin:2px 0 0;color:var(--soft)}
-.side{display:grid;gap:16px;align-self:start}
+.case h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:0}
+.case dl{margin:14px 0 0}
+.case dt{font-weight:800;margin-top:16px}
+.case dt:first-child{margin-top:0}
+.case dd{margin:4px 0 0;color:var(--soft)}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .fb{flex:1;display:flex;flex-direction:column}
+.side .fb .flow{flex:1;display:flex;flex-direction:column;gap:10px}
+.side .fb .flow>div{flex:1 1 auto}
+.side .fb .flow>.arrow{flex:none}
+.side .box h4{margin-bottom:12px}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
 .box h4{margin:0 0 14px;font-size:17px}
 .flow{display:grid;gap:8px}
@@ -261,11 +271,38 @@ header.band{padding-block:18px 28px}
 .ctl ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
 .ctl li{margin:4px 0;line-height:1.5}
 .ctl li b{color:var(--ink)}
+.wh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.tz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:860px){.tz{grid-template-columns:minmax(0,1fr)}}
+.tc{display:flex;flex-direction:column;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;text-decoration:none;transition:border-color .15s,transform .15s}
+.tc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tc .tag{margin:0}
+.tc h3{font-size:clamp(20px,1.8vw,24px)}
+.tc p{color:var(--soft)}
+.tc .more{margin-top:auto;padding-top:6px;font-weight:800;display:inline-flex;gap:8px;align-items:center}
+.tc:hover .more b{transform:translateX(3px)}
+.tc .more b{transition:transform .15s}
 </style>
 <section class="band" id="work"><div class="wrap">
- <h2>AI case studies</h2>
- <p class="lede" style="margin-top:12px">Two enterprise AI products at KAYAK for Business (K4B), the corporate travel platform, as Senior QA AI Engineer at Arbisoft: one built on a third-party AI provider, one built in house.</p>
- <div id="cases" style="margin-top:20px"></div>
+ <div class="wh"><div><h2>AI case studies</h2>
+ <p class="lede" style="margin-top:10px">Two enterprise AI products at KAYAK for Business, as Senior QA AI Engineer at Arbisoft: one built on a third-party AI provider, one built in house.</p></div>
+ <a class="btn p" href="case-studies.html">View case studies</a></div>
+ <div class="tz">
+  <a class="tc" href="case-studies.html#case-a">
+   <span class="tag">Trips &amp; Servicing team · third-party AI</span>
+   <h3>AI servicing chat that reads and changes live bookings</h3>
+   <p>Travellers check account details, trips and bookings, and update or cancel them in chat. Failed actions escalate to a human agent.</p>
+   <div class="caps"><span>Account details</span><span>Trips</span><span>Bookings</span><span class="w">Update</span><span class="w">Cancel</span></div>
+   <span class="more">Read the case study <b aria-hidden="true">→</b></span>
+  </a>
+  <a class="tc" href="case-studies.html#case-b">
+   <span class="tag">K4B AI team · in-house AI</span>
+   <h3>AI travel assistant for PwC and Deloitte</h3>
+   <p>Finds the best flights, hotels, cars, trains and ground transport, and builds a complete trip from one prompt that books in one go.</p>
+   <div class="caps"><span>Flights</span><span>Hotels</span><span>Cars</span><span>Trains</span><span>Ground transport</span><span class="w">Full trip from one prompt</span></div>
+   <span class="more">Read the case study <b aria-hidden="true">→</b></span>
+  </a>
+ </div>
 </div></section>
 
 <style>
@@ -420,6 +457,7 @@ footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
 
 <script>
 {
+const $id=i=>document.getElementById(i)||{};
 const ic={
  evals:'<svg viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
  guard:'<svg viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
@@ -435,7 +473,7 @@ const pillars=[
  ['hooks',[['Implemented','pre-tool-call permission gates, such as impersonation checks for admins'],['Set up','prompt and model gates that re-run the full eval set before release'],['Added','production monitoring with alerts on failed tool calls and escalations']]],
  ['hitl',[['Set up','escalation to human agents with the full conversation context'],['Added','user review and approval steps before high-impact actions'],['Turned','escalated cases into new eval cases']]]
 ];
-document.getElementById('pillars').innerHTML=pillars.map(([k,l])=>`<article class="pc"><header><i>${ic[k]}</i><h3>${names[k]}</h3></header><h4>What I did<span class="ok">Implemented</span></h4><ul>${l.map(([v,t])=>`<li><b>${v}</b> ${t}</li>`).join('')}</ul></article>`).join('');
+$id('pillars').innerHTML=pillars.map(([k,l])=>`<article class="pc"><header><i>${ic[k]}</i><h3>${names[k]}</h3></header><h4>What I did<span class="ok">Implemented</span></h4><ul>${l.map(([v,t])=>`<li><b>${v}</b> ${t}</li>`).join('')}</ul></article>`).join('');
 
 const cases=[
  {tag:'KAYAK for Business · Trips & Servicing team',t:'AI servicing chat that reads and changes live bookings',
@@ -460,14 +498,14 @@ const cases=[
   flow:{h:'Prompt-to-trip flow I tested',s:[['1','Traveller describes the trip in one prompt'],['2','AI checks the minimum information threshold'],['esc','?','Below threshold: AI asks for the missing details'],['ok','✓','Met: trip built with flight, hotel and ground transfer'],['3','Traveller reviews and books it in one go']]}}
 ];
 const step=s=>s[0]==='arrow'?`<div class="arrow">↓ ${s[1]}</div>`:s[0]==='ok'||s[0]==='esc'?`<div class="${s[0]}"><i>${s[1]}</i>${s[2]}</div>`:`<div><i>${s[0]}</i>${s[1]}</div>`;
-document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="top"><div><span class="tag">${c.tag}</span><h3>${c.t}</h3><dl><dt>The need</dt><dd>${c.ctx}</dd><dt>The AI solution</dt><dd>${c.sol}</dd></dl><div class="box" style="margin-top:20px"><h4>${c.caps.h}</h4><div class="caps">${c.caps.l.map(x=>`<span>${x}</span>`).join('')}${c.caps.w.map(x=>`<span class="w">${x}</span>`).join('')}</div></div></div><div class="side"><div class="box"><h4>${c.flow.h}</h4><div class="flow">${c.flow.s.map(step).join('')}</div></div></div></div><div class="ctl">${Object.keys(names).map(k=>`<article><h5><i>${ic[k]}</i>${names[k]}</h5><ul>${c.ctl[k].map(([b,t])=>`<li><b>${b}:</b> ${t}</li>`).join('')}</ul></article>`).join('')}</div></article>`).join('');
+$id('cases').innerHTML=cases.map((c,n)=>`<article class="case" id="case-${n?'b':'a'}"><div class="top"><div class="lt"><span class="tag">${c.tag}</span><h3>${c.t}</h3><div class="capr"><b>${c.caps.h}</b><div class="caps">${c.caps.l.map(x=>`<span>${x}</span>`).join('')}${c.caps.w.map(x=>`<span class="w">${x}</span>`).join('')}</div></div><dl><dt>The need</dt><dd>${c.ctx}</dd><dt>The AI solution</dt><dd>${c.sol}</dd></dl></div><div class="side"><div class="box fb"><h4>${c.flow.h}</h4><div class="flow">${c.flow.s.map(step).join('')}</div></div></div></div><div class="ctl">${Object.keys(names).map(k=>`<article><h5><i>${ic[k]}</i>${names[k]}</h5><ul>${c.ctl[k].map(([b,t])=>`<li><b>${b}:</b> ${t}</li>`).join('')}</ul></article>`).join('')}</div></article>`).join('');
 
 const auto=[
  {big:'70%',bl:'less manual testing effort',t:'Automation Engineer, KAYAK',l:['Led adoption of test automation frameworks: coverage up 40%, execution time down 50%','Robust test strategies cut post-release defects by 20%','Led 5 engineers and delivered an enterprise project ahead of schedule'],s:['Test strategy','Protractor','Team leadership']},
  {big:'200+',bl:'automated E2E tests in regression',t:'E2E automation framework, KAYAK',l:['Built E2E scripts in WebdriverIO + TypeScript: testing efficiency up 30%','Set up and maintained frameworks: manual testing down 25%','Documented E2E test cases: testing time decreased'],s:['WebdriverIO','TypeScript','Git','TestRail']},
  {big:'Remote',bl:'QA for a global design platform',t:'Test planning, Desygner',l:['Wrote and ran test plans and cases for an Australian product team','Reduced customer-impacting issues through better processes','API testing with Postman alongside developers'],s:['Test planning','Postman','Jira','YouTrack']}
 ];
-document.getElementById('auto').innerHTML=auto.map(a=>`<article class="ac"><div class="big"><em>${a.big}</em></div><div class="bl">${a.bl}</div><h3>${a.t}</h3><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="stack">${a.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$id('auto').innerHTML=auto.map(a=>`<article class="ac"><div class="big"><em>${a.big}</em></div><div class="bl">${a.bl}</div><h3>${a.t}</h3><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="stack">${a.s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const jobs=[
  {y:'2023 – now',t:'Senior Quality Assurance AI Engineer',c:'Arbisoft · KAYAK for Business',p:'QA for two enterprise AI projects, K4B AI and K4B Trips & Servicing. Built QA agents with prompt engineering, tool calling, structured outputs and agentic workflows; ran LLM evals, tool-use validation, grounding checks and E2E AI testing.',now:1},
@@ -476,12 +514,12 @@ const jobs=[
  {y:'2018 – 2021',t:'Senior QA Engineer, Team Lead',c:'Arbisoft · KAYAK · Lahore',p:'Led 5 QA engineers; raised automation coverage 40%, cut execution time 50% and post-release defects 20%; mentoring lifted team performance 30%.'},
  {y:'2018',t:'Customer Service Representative',c:'MindBridge · Uber Eats · Lahore',p:'Email, call and chat support: 95% customer satisfaction against an 80% target, 80% of escalated cases resolved at first contact. The view from the human side of an escalation.'}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="yr">${j.y}</div><div><h3>${j.t}</h3><div class="co">${j.c}</div><p>${j.p}</p></div></div>`).join('');
+$id('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="yr">${j.y}</div><div><h3>${j.t}</h3><div class="co">${j.c}</div><p>${j.p}</p></div></div>`).join('');
 
 const sk=[['AI quality assurance',['LLM evals','Prompt & adversarial testing','Hallucination & grounding checks','Tool-use validation','Agentic workflow evaluation','Drift & safety monitoring','AI agents for QA']],['Automation',['TypeScript','WebdriverIO','Protractor','mabl','Mailosaur','Bamboo','GitHub CI/CD','Git','Canary testing','Test scripting']],['QA & product',['API testing','Postman','Locust performance','Accessibility testing','Jira','YouTrack','TestRail','Test planning','Scrum']]];
-document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
-document.getElementById('yr').textContent=new Date().getFullYear();
-document.getElementById('edu').innerHTML=[['MS Computer Science','University of Central Punjab · 2019 – 2021'],['BS Computer Science','NFC Institute of Engineering and Technology · 2013 – 2017']].map(([b,s])=>`<div class="cr"><i>${ic.edu}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('');
+$id('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$id('yr').textContent=new Date().getFullYear();
+$id('edu').innerHTML=[['MS Computer Science','University of Central Punjab · 2019 – 2021'],['BS Computer Science','NFC Institute of Engineering and Technology · 2013 – 2017']].map(([b,s])=>`<div class="cr"><i>${ic.edu}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('');
 }
 </script>
 </body>
