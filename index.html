@@ -453,6 +453,17 @@ footer .ct{margin-top:24px}
 .cf button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cf .note{margin:0;font-size:14px;color:#a7b1bc;min-height:1em}
 .cf .note.ok{color:#9be3b5}
+.cf .note.err{color:#ffb3b3}
+.cf .note a{color:#ffd84a}
+.cf button[disabled]{opacity:.7;cursor:progress}
+.cf.done>*:not(.cf-ok){display:none}
+.cf-ok{display:grid;justify-items:center;text-align:center;gap:10px;padding:28px 8px}
+.cf-ok[hidden]{display:none}
+.cf-ok svg{width:56px;height:56px}
+.cf-ok h3{font-size:24px}
+.cf-ok p{margin:0;color:#c3ccd5;max-width:40ch}
+.cf-ok button{justify-self:center;background:transparent;color:#fff;border:1px solid #2c3743}
+.cf-ok button:hover{background:#1f2a33}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 footer h2{color:#fff}
 footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
@@ -478,7 +489,6 @@ footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
    <p class="sub">I'll reply to the email address you enter.</p>
    <input type="hidden" name="_subject" value="New message from your portfolio">
    <input type="hidden" name="_template" value="table">
-   <input type="hidden" name="_next" id="cf-next" value="https://usama-shahid19.github.io/portfolio/?sent=1#contact">
    <input type="text" name="_honey" id="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
    <div class="r2">
     <label for="cf-name">Name<input id="cf-name" name="name" required autocomplete="name"></label>
@@ -487,7 +497,13 @@ footer p{color:#a7b1bc;margin-top:12px;max-width:52ch}
    <label for="cf-company"><span>Company <small>(optional)</small></span><input id="cf-company" name="company" autocomplete="organization"></label>
    <label for="cf-msg">Message<textarea id="cf-msg" name="message" rows="5" required></textarea></label>
    <button type="submit" id="cf-send">Send message</button>
-   <p class="note" id="cf-note" role="status"></p>
+   <p class="note" id="cf-note" role="status" aria-live="polite"></p>
+   <div class="cf-ok" id="cf-ok" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1f9d55"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>Message sent</h3>
+    <p id="cf-ok-text">Thanks for getting in touch. I'll reply to you by email.</p>
+    <button type="button" id="cf-again">Send another message</button>
+   </div>
   </form>
  </div>
  <p class="fine">© <span id="yr">2026</span> Usama Shahid</p>
@@ -559,14 +575,42 @@ $id('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${h}</h3><div class="tags">${l.map
 $id('yr').textContent=new Date().getFullYear();
 $id('edu').innerHTML=[['MS Computer Science','University of Central Punjab · 2019 – 2021'],['BS Computer Science','NFC Institute of Engineering and Technology · 2013 – 2017']].map(([b,s])=>`<div class="cr"><i>${ic.edu}</i><div><b>${b}</b><span>${s}</span></div></div>`).join('');
 
-{const f=$id('cf'),note=$id('cf-note');
+{const f=$id('cf'),note=$id('cf-note'),btn=$id('cf-send');
+// Optional: paste a Web3Forms access key here to send through Web3Forms instead of FormSubmit.
+const WEB3FORMS_KEY='';
+const TO='uxama.shahid@gmail.com';
 if(f.addEventListener){
- const live=/github\.io$/.test(location.hostname);
- if(live){
-  $id('cf-next').value=location.origin+location.pathname+'?sent=1#contact';
-  if(/[?&]sent=1/.test(location.search)){note.textContent='Thanks, your message was sent. I\'ll get back to you soon.';note.className='note ok';try{history.replaceState(null,'',location.pathname+'#contact')}catch(e){}}
-  f.addEventListener('submit',()=>{$id('cf-send').textContent='Sending…'});
- }else f.addEventListener('submit',e=>{e.preventDefault();note.textContent='This preview can\'t send messages. The form works on the live site, or email uxama.shahid@gmail.com directly.'});
+ const reset=()=>{btn.disabled=false;btn.textContent='Send message'};
+ const say=(html,cls)=>{note.className='note'+(cls?' '+cls:'');note.innerHTML=html};
+ addEventListener('pageshow',reset);
+ $id('cf-again').addEventListener('click',()=>{f.classList.remove('done');$id('cf-ok').hidden=true;say('');reset();$id('cf-name').focus()});
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!f.reportValidity())return;
+  const live=/github\.io$/.test(location.hostname);
+  if(!live){say('This preview can\'t send messages. The form works on the live site, or email <a href="mailto:'+TO+'">'+TO+'</a> directly.');return}
+  const d=Object.fromEntries(new FormData(f));
+  const name=(d.name||'').trim(),email=(d.email||'').trim();
+  const done=()=>{f.reset();$id('cf-ok-text').textContent='Thanks'+(name?', '+name.split(' ')[0]:'')+'. Your message is on its way, and I\'ll reply to '+(email||'you')+'.';$id('cf-ok').hidden=false;f.classList.add('done');reset();say('')};
+  if(d._honey){done();return}
+  btn.disabled=true;btn.textContent='Sending…';say('');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+  try{
+   const url=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/'+TO;
+   const body=WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,subject:'New message from your portfolio',from_name:'Portfolio contact form',name,email,company:d.company||'',message:d.message||''}
+     :{name,email,company:d.company||'',message:d.message||'',_subject:'New message from your portfolio',_template:'table',_captcha:'false'};
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+   const j=await r.json().catch(()=>({}));
+   const ok=r.ok&&(j.success===true||j.success==='true');
+   if(ok){done();return}
+   if(/activat/i.test(j.message||''))throw new Error('activate');
+   throw new Error('fail');
+  }catch(err){
+   reset();
+   if(err.message==='activate')say('The form is waiting to be activated. Please try again later, or email <a href="mailto:'+TO+'">'+TO+'</a>.','err');
+   else say('Sorry, your message couldn\'t be sent right now. Please try again, or email me at <a href="mailto:'+TO+'">'+TO+'</a>.','err');
+  }finally{clearTimeout(timer)}
+ });
 }}
 }
 </script>
