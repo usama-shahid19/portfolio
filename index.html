@@ -43,8 +43,11 @@ nav .links a:hover{color:var(--ink)}
 <nav><div class="wrap"><b>Usama Shahid</b><div class="links"><a href="#work">AI case studies</a><a href="#automation">Automation</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="cta" href="#contact">Contact</a></div></div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center}
-.hero>figure{max-width:680px;justify-self:end;width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:stretch}
+.intro{display:flex;flex-direction:column;justify-content:center}
+.intro .btns{margin-bottom:0}
+.hero>figure{display:flex;flex-direction:column;justify-content:center;width:100%}
+@media(min-width:861px){.hero>figure svg{flex:1 1 0;min-height:0;height:100%}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(34px,3.6vw,54px);margin:0 0 16px}
 .role{font-weight:700;color:var(--slate)}
@@ -72,7 +75,7 @@ nav .links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.art{background:var(--deep);border-radius:20px;padding:clamp(14px,2vw,24px);color:#eef1f4;margin:0}
+.art{background:var(--deep);border-radius:20px;padding:clamp(12px,1.4vw,20px) clamp(14px,1.6vw,24px);color:#eef1f4;margin:0}
 .art svg{width:100%;height:auto;display:block}
 .art .cap{font-size:13px;color:#a7b1bc;margin-top:10px}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -88,7 +91,6 @@ header.band{padding-block:18px 28px}
 .chips{margin-top:14px}
 .chips span{padding:4px 11px;font-size:13px}
 .btns{margin-top:16px}
-.hero>figure{max-width:540px}
 .art .cap{margin-top:4px}
 }
 </style>
@@ -110,14 +112,14 @@ header.band{padding-block:18px 28px}
    <li class="rl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Onsite or remote · open to relocate</li>
   </ul>
  </div>
- <div>
+ <div class="intro">
   <h1>I make AI products reliable, from evals to end-to-end automation.</h1>
   <p class="lede">Eight years in QA, from leading test automation teams to making enterprise AI products trustworthy. I build the evals, guardrails, hooks and human-in-the-loop checks that let AI ship with confidence.</p>
   <div class="chips"><span>LLM evals</span><span>Tool-use validation</span><span>Grounding &amp; hallucination checks</span><span>Guardrails</span><span>WebdriverIO + TypeScript</span></div>
   <div class="btns"><a class="btn p" href="#work">See case studies</a><a class="btn" href="#contact">Get in touch</a></div>
  </div>
  <figure class="art">
-  <svg viewBox="0 0 560 400" role="img" aria-label="Diagram of an AI travel assistant response passing through four quality gates: evals, guardrails, hooks and human review, before reaching travellers">
+  <svg viewBox="12 34 548 342" role="img" aria-label="Diagram of an AI travel assistant response passing through four quality gates: evals, guardrails, hooks and human review, before reaching travellers">
    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2a3644"/><stop offset="1" stop-color="#1b232c"/></linearGradient></defs>
    <rect x="20" y="150" width="96" height="100" rx="16" fill="url(#g1)" stroke="#3d4b5a"/>
    <path d="M44 196 l40-14 -12 30 -6-10z" fill="#8fd3ff"/><path d="M66 202 l18-20" stroke="#0b0f13" stroke-width="2"/>
